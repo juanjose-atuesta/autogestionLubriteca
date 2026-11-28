@@ -120,7 +120,10 @@ function avisarErrorUsuario(resultado) {
     );
     return true;
   }
-  alert(resultado.message || 'Ocurrió un error');
+  const esperado = resultado.motivo === 'telefono-no-coincide' && resultado.telefonoEsperado
+    ? `\nTeléfono registrado: ${resultado.telefonoEsperado}`
+    : '';
+  alert((resultado.message || 'Ocurrió un error') + esperado);
   return true;
 }
 
