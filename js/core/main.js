@@ -77,7 +77,7 @@ function abrirModalEliminar(id) {
       const c = clientes.find(x => String(x.id) === id);
       if (!c) return;
       idPendienteEliminar = id;
-      document.getElementById('modalEliminarTexto').textContent = `¿Eliminar a "${c.name}" (${c.plate})? Se eliminará de forma permanente.`;
+      document.getElementById('modalEliminarTexto').textContent = `¿Eliminar a "${c.name}" (${c.plate}, N° orden ${textoNumOrden(c.numOrden)})? Se eliminará de forma permanente.`;
       document.getElementById('modalEliminar').classList.add('active');
     })
     .then(

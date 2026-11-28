@@ -21,6 +21,7 @@ document.getElementById('clienteForm').addEventListener('submit', async e => {
     name: document.getElementById('nombre').value.toUpperCase(),
     telephone: limpiarTelefono(document.getElementById('telefono').value),
     plate: document.getElementById('placa').value.toUpperCase().trim(),
+    numOrden: parseInt(document.getElementById('numOrden').value, 10),
     service: document.getElementById('categoria').value,
     entryDate: document.getElementById('fechaActual').value,
     nextContact: document.getElementById('fechaFutura').value,
@@ -102,6 +103,7 @@ function abrirModalEditar(id) {
     document.getElementById('editNombre').value = c.name;
     document.getElementById('editTelefono').value = c.telephone;
     document.getElementById('editPlaca').value = c.plate;
+    document.getElementById('editNumOrden').value = c.numOrden ?? '';
     document.getElementById('editCategoria').value = c.service;
 
     document.getElementById('editFechaActual').value = formatoParaInput(c.entryDate);
@@ -119,6 +121,7 @@ function abrirModalEditar(id) {
         name: document.getElementById('editNombre').value.toUpperCase(),
         telephone: limpiarTelefono(document.getElementById('editTelefono').value),
         plate: document.getElementById('editPlaca').value.toUpperCase().trim(),
+        numOrden: parseInt(document.getElementById('editNumOrden').value, 10),
         service: document.getElementById('editCategoria').value,
         entryDate: document.getElementById('editFechaActual').value,
         nextContact: document.getElementById('editFechaFutura').value,
@@ -134,6 +137,7 @@ function abrirModalEditar(id) {
             name: document.getElementById('editNombre').value.toUpperCase(),
             telephone: limpiarTelefono(document.getElementById('editTelefono').value),
             plate: document.getElementById('editPlaca').value.toUpperCase().trim(),
+            numOrden: parseInt(document.getElementById('editNumOrden').value, 10),
             service: document.getElementById('editCategoria').value,
             entryDate: document.getElementById('editFechaActual').value,
             nextContact: document.getElementById('editFechaFutura').value,

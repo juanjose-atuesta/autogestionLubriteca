@@ -11,6 +11,14 @@ function setFechaHoyEnInput(inputId) {
 function diasRestantes(fechaStr) {
   return Math.ceil((new Date(String(fechaStr).trim()) - new Date(getHoy())) / 86400000);
 }
+function mesesEntreFechas(fechaInicio, fechaFin) {
+  const inicio = String(fechaInicio || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  const fin = String(fechaFin || '').trim().match(/^(\d{4})-(\d{2})-(\d{2})/);
+  if (!inicio || !fin) return 0;
+  let meses = (Number(fin[1]) - Number(inicio[1])) * 12 + (Number(fin[2]) - Number(inicio[2]));
+  if (Number(fin[3]) < Number(inicio[3])) meses--;
+  return Math.max(0, meses);
+}
 function fechaHoraActual() {
   return new Date().toLocaleString('es-CO', { year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit' });
 }

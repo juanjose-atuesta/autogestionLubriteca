@@ -3,6 +3,11 @@ function normalizarBooleanConcluido(valor) {
   return false;
 }
 
+function textoNumOrden(valor) {
+  if (valor === undefined || valor === null || String(valor).trim() === '' || Number(valor) === 0) return '0000';
+  return String(valor);
+}
+
 function estaContactado(cliente = {}) {
   return normalizarBooleanContactado(cliente.wasContacted);
 }
@@ -54,6 +59,7 @@ function construirFila(c, citas = []) {
   const telefono = String(c.telephone || '');
   const telefonoLimpio = limpiarTelefono(telefono);
   const placa = String(c.plate || '').toUpperCase().trim();
+  const numOrden = textoNumOrden(c.numOrden);
   const categoria = String(c.service || 'Servicio General');
   const fechaActual = String(c.entryDate || '');
   const fechaFutura = String(c.nextContact || '');
@@ -88,8 +94,10 @@ Puedes agendar tu cita directamente con nosotros o, si todavía no es el momento
 Lubri Repuestos Yumbo JRC SAS
 Cuidamos la vida de tu motor.`;
 
-  // elige cuál mensaje usar según si tienes km o no
-  const waTxt = kmEsPunto ? msgSinKm : msgConKm;
+  const msgSeisMeses = "mensaje de 6 meses";
+  const waTxt = mesesEntreFechas(fechaActual, fechaFutura) >= 6
+    ? msgSeisMeses
+    : kmEsPunto ? msgSinKm : msgConKm;
   const citasCliente = citas.filter(ct => ct.customerId == id);
   const citaActiva = citasCliente.find(ct => !normalizarBooleanConcluido(ct.wasConcluded));
   const citaConcluida = citasCliente.find(ct => normalizarBooleanConcluido(ct.wasConcluded));
@@ -110,6 +118,7 @@ Cuidamos la vida de tu motor.`;
         <td>${nombre}<small>${categoria}</small></td>
         <td>${telefono}</td>
         <td><strong>${placa}</strong></td>
+        <td>${numOrden}</td>
         <td>${fechaActual}</td>
         <td>${fechaFutura}</td>
         <td>${buildBadge(fechaFutura, false, marcado)}</td>
@@ -167,11 +176,12 @@ async function mostrarGeneral(filtro = '') {
     cl = cl.filter(c => {
       const nombre = String(c.name || '').toUpperCase();
       const placa = String(c.plate || '').toUpperCase();
+      const numOrden = textoNumOrden(c.numOrden);
       const servicio = String(c.service || '').toUpperCase();
       const telefono = String(c.telephone || '');
       const entry = String(c.entryDate || '').toUpperCase();
       const next = String(c.nextContact || '').toUpperCase();
-      return nombre.includes(f) || placa.includes(f) || servicio.includes(f) || telefono.includes(filtro.trim()) || entry.includes(f) || next.includes(f);
+      return nombre.includes(f) || placa.includes(f) || numOrden.includes(filtro.trim()) || servicio.includes(f) || telefono.includes(filtro.trim()) || entry.includes(f) || next.includes(f);
     });
   }
   cl.sort((a, b) => String(a.nextContact).localeCompare(String(b.nextContact)));

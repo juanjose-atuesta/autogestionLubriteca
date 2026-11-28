@@ -15,7 +15,10 @@ function datosUsuarioDesdeClave(clave) {
 
 function urlUsuarioPorCedula(ruta, cedula, telefono) {
   const url = API_BACKEND_URL + "users/" + ruta + "/" + encodeURIComponent(cedula);
-  return telefono ? url + "?telephone=" + encodeURIComponent(telefono) : url;
+  const params = new URLSearchParams();
+  params.set("id", cedula);
+  if (telefono) params.set("telephone", telefono);
+  return url + "?" + params.toString();
 }
 
 async function obtenerUsuariosDisponiblesParaRecomendar(usuarioId) {
