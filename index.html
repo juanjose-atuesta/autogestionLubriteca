@@ -5,7 +5,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AutoGestión — Sistema de Mantenimientos</title>
-  <script src="js/core/theme.js"></script>
+  <script src="js/core/theme.js?v=4"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link
     href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap"
@@ -21,31 +21,31 @@
   <link rel="stylesheet" href="css/theme.css">
 
 
-  <script src="js/core/config.js" defer></script>
-  <script src="js/store/storage.js" defer></script>
-  <script src="js/shared/utils.js" defer></script>
+  <script src="js/core/config.js?v=4" defer></script>
+  <script src="js/store/storage.js?v=4" defer></script>
+  <script src="js/shared/utils.js?v=4" defer></script>
 
-  <script src="js/shared/ui-tablas.js" defer></script>
-  <script src="js/features/citas/listaCitas.js" defer></script>
-  <script src="js/features/clientes/contactados.js" defer></script>
-  <script src="js/features/usuarios/usuarios-api.js" defer></script>
-  <script src="js/features/usuarios/usuarios.js" defer></script>
-  <script src="js/features/historial/historial.js" defer></script>
-  <script src="js/shared/notifications.js" defer></script>
-  <script src="js/features/pedidos/pedidos.js" defer></script>
-  <script src="js/features/pedidos/pedidosRegistrados.js" defer></script>
-  <script src="js/features/estadisticas/estadisticas-api.js" defer></script>
-  <script src="js/features/estadisticas/estadisticas.js" defer></script>
-  <script src="js/core/logins.js" defer></script>
+  <script src="js/shared/ui-tablas.js?v=4" defer></script>
+  <script src="js/features/citas/listaCitas.js?v=4" defer></script>
+  <script src="js/features/clientes/contactados.js?v=4" defer></script>
+  <script src="js/features/usuarios/usuarios-api.js?v=4" defer></script>
+  <script src="js/features/usuarios/usuarios.js?v=4" defer></script>
+  <script src="js/features/historial/historial.js?v=4" defer></script>
+  <script src="js/shared/notifications.js?v=4" defer></script>
+  <script src="js/features/pedidos/pedidos.js?v=4" defer></script>
+  <script src="js/features/pedidos/pedidosRegistrados.js?v=4" defer></script>
+  <script src="js/features/estadisticas/estadisticas-api.js?v=4" defer></script>
+  <script src="js/features/estadisticas/estadisticas.js?v=4" defer></script>
+  <script src="js/core/logins.js?v=4" defer></script>
 
-  <script src="js/features/citas/agenda.js" defer></script>
-  <script src="js/features/clientes/clientes.js" defer></script>
+  <script src="js/features/citas/agenda.js?v=4" defer></script>
+  <script src="js/features/clientes/clientes.js?v=4" defer></script>
 
 
-  <script src="js/core/auth.js" defer></script>
-  <script src="js/core/navigation.js" defer></script>
-  <script src="js/core/main.js" defer></script>
-      <script src="js/store/sync.js" defer></script>
+  <script src="js/core/auth.js?v=4" defer></script>
+  <script src="js/core/navigation.js?v=4" defer></script>
+  <script src="js/core/main.js?v=4" defer></script>
+      <script src="js/store/sync.js?v=4" defer></script>
 
 </head>
 
@@ -192,6 +192,8 @@
                 required></div>
             <div class="field"><label>Placa</label><input type="text" id="placa" placeholder="Ej: ABC123" required
                 style="text-transform:uppercase"></div>
+            <div class="field"><label>N° de orden</label><input type="number" id="numOrden" placeholder="Ej: 1234"
+                min="0" step="1" required></div>
             <div class="field">
               <label>Tipo de servicio</label>
               <select id="categoria" required>
@@ -228,6 +230,7 @@
                   <th>Cliente</th>
                   <th>Teléfono</th>
                   <th>Placa</th>
+                  <th>N° Orden</th>
                   <th>Ingreso</th>
                   <th>Próximo Contacto</th>
                   <th>Estado</th>
@@ -257,7 +260,7 @@
           </div>
           <div class="search-bar">
             <input type="text" id="buscadorGeneral" oninput="filtrarGeneral()"
-              placeholder="🔍 Buscar por nombre, placa, teléfono, servicio, ingreso o próximo contacto (YYYY-MM-DD)...">
+              placeholder="🔍 Buscar por N° orden, nombre, placa, teléfono, servicio, ingreso o próximo contacto (YYYY-MM-DD)...">
             <button onclick="limpiarBuscadorGeneral()" class="btn-clear">Limpiar</button>
           </div>
           <div class="db-stats" id="dbStats"></div>
@@ -268,6 +271,7 @@
                   <th>Cliente</th>
                   <th>Teléfono</th>
                   <th>Placa</th>
+                  <th>N° Orden</th>
                   <th>Ingreso</th>
                   <th>Próximo Contacto</th>
                   <th>Estado</th>
@@ -325,7 +329,7 @@
           </div>
           <div class="search-bar">
             <input type="text" id="buscadorContactados" oninput="filtrarContactados()"
-              placeholder="🔍 Buscar por nombre, placa o servicio...">
+              placeholder="🔍 Buscar por N° orden, nombre, placa o servicio...">
             <button onclick="limpiarBuscadorContactados()" class="btn-clear">Limpiar</button>
           </div>
           <div class="db-stats" id="statsContactados"></div>
@@ -336,6 +340,7 @@
                   <th>Cliente</th>
                   <th>Teléfono</th>
                   <th>Placa</th>
+                  <th>N° Orden</th>
                   <th>Servicio</th>
                   <th>Ingreso</th>
                   <th>Próximo Contacto</th>
@@ -1070,6 +1075,8 @@
         <div class="field"><label>Teléfono</label><input type="tel" id="editTelefono" required></div>
         <div class="field"><label>Placa</label><input type="text" id="editPlaca" required
             style="text-transform:uppercase"></div>
+        <div class="field"><label>N° de orden</label><input type="number" id="editNumOrden" min="0" step="1"
+            required></div>
         <div class="field">
           <label>Tipo de servicio</label>
           <select id="editCategoria" required>

@@ -39,7 +39,7 @@ async function mostrarContactados(filtro = '') {
   const filtrados = textoFiltro
     ? data.filter(r => {
       const f = textoFiltro;
-      return r.name.toUpperCase().includes(f) || r.plate.toUpperCase().includes(f) || (r.service || '').toUpperCase().includes(f);
+      return r.name.toUpperCase().includes(f) || r.plate.toUpperCase().includes(f) || textoNumOrden(r.numOrden).includes(textoFiltro) || (r.service || '').toUpperCase().includes(f);
     })
     : data;
   const log = [...filtrados].reverse();
@@ -58,6 +58,7 @@ async function mostrarContactados(filtro = '') {
       tr.innerHTML = `<td>${r.name}<small>${r.telephone}</small></td>
     <td>${r.telephone}</td>
     <td><strong>${r.plate}</strong></td>
+    <td>${textoNumOrden(r.numOrden)}</td>
     <td>${r.service}</td>
     <td>${r.entryDate}</td>
     <td>${r.nextContact}</td>
